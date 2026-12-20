@@ -1,4 +1,4 @@
-# Dressage Hub: score sheet extraction pilot
+# Your Dressage Scores: score sheet extraction pilot
 
 Upload a photo or PDF of a dressage score sheet. Claude transcribes it into
 structured data. The Worker then checks the arithmetic. If marks × coefficients
@@ -27,10 +27,10 @@ Stack: Cloudflare Workers + static assets, D1, R2, Anthropic API.
 
 Run all commands from the repo root (the folder containing `wrangler.toml`).
 
-### 1. Push to GitHub and open in Codespaces
+### 1. Open in Codespaces
 
-Create an empty private repo called `dressage-hub`, push these files, and open
-it in a Codespace.
+On GitHub, open `Androm2018/your-dressage-scores` → **Code** → **Codespaces** →
+**Create codespace on main**.
 
 ### 2. Install
 
@@ -59,7 +59,7 @@ npx wrangler whoami
 ### 4. Create the database
 
 ```bash
-npx wrangler d1 create dressage-hub
+npx wrangler d1 create your-dressage-scores
 ```
 
 The output includes a line like `database_id = "abc123…"`. Copy that ID into
@@ -74,7 +74,7 @@ npm run db:migrate:remote
 ### 5. Create the storage bucket
 
 ```bash
-npx wrangler r2 bucket create dressage-hub-sheets
+npx wrangler r2 bucket create your-dressage-scores-sheets
 ```
 
 If this fails, R2 may not be enabled yet. Turn it on once under **R2** in the dashboard and retry.
@@ -96,7 +96,7 @@ first, then repeat this step.
 npm run deploy
 ```
 
-Wrangler prints the URL, e.g. `https://dressage-hub.<your-subdomain>.workers.dev`.
+Wrangler prints the URL, e.g. `https://your-dressage-scores.<your-subdomain>.workers.dev`.
 Open it on your phone, enter the pilot key, and photograph a sheet.
 
 ## Running the pilot batch
@@ -105,7 +105,7 @@ Open it on your phone, enter the pilot key, and photograph a sheet.
 2. Run:
 
 ```bash
-npm run batch -- ./sheets --url https://dressage-hub.<your-subdomain>.workers.dev --key <PILOT_KEY>
+npm run batch -- ./sheets --url https://your-dressage-scores.<your-subdomain>.workers.dev --key <PILOT_KEY>
 ```
 
 The script prints the reconcile rate and writes a CSV to `results/` with one

@@ -1,4 +1,4 @@
-name = "dressage-hub"
+name = "your-dressage-scores"
 main = "src/index.js"
 compatibility_date = "2026-06-01"
 
@@ -11,13 +11,13 @@ run_worker_first = ["/api/*"]
 
 [[d1_databases]]
 binding = "DB"
-database_name = "dressage-hub"
+database_name = "your-dressage-scores"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
 binding = "SHEETS"
-bucket_name = "dressage-hub-sheets"
+bucket_name = "your-dressage-scores-sheets"
 
 [vars]
 # Any vision-capable Claude model. Change here without touching code.

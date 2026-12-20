@@ -1,4 +1,4 @@
-# CLAUDE.md — Dressage Hub
+# CLAUDE.md — Your Dressage Scores
 
 Score sheet extraction pilot for a dressage performance-tracking product.
 

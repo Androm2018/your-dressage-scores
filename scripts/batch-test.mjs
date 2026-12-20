@@ -3,7 +3,7 @@
 // many reconcile first time. Writes results/batch-<timestamp>.csv.
 //
 // Usage:
-//   node scripts/batch-test.mjs ./sheets --url https://dressage-hub.<you>.workers.dev --key <PILOT_KEY>
+//   node scripts/batch-test.mjs ./sheets --url https://your-dressage-scores.<you>.workers.dev --key <PILOT_KEY>
 
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, extname, basename } from "node:path";
